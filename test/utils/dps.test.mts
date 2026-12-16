@@ -7,9 +7,11 @@ import {
 	readPercentage,
 	readSensitivity,
 	readTemperature,
+	readTemperatureThreshold,
 	senseIqProductId,
 	toPercentage,
 	toSensitivity,
+	toTemperatureThreshold,
 } from '../../utils/dps.mjs';
 
 describe('Dp', () => {
@@ -81,6 +83,31 @@ describe('readTemperature', () => {
 	it('returns undefined when there is no number', () => {
 		expect(readTemperature(undefined)).toBeUndefined();
 		expect(readTemperature('n/a')).toBeUndefined();
+	});
+});
+
+describe('readTemperatureThreshold', () => {
+	it('converts hundredths of a degree to whole degrees', () => {
+		expect(readTemperatureThreshold(2600)).toBe(26);
+		expect(readTemperatureThreshold('1600')).toBe(16);
+		expect(readTemperatureThreshold(2549)).toBe(25);
+	});
+
+	it('returns undefined when there is no number', () => {
+		expect(readTemperatureThreshold(undefined)).toBeUndefined();
+		expect(readTemperatureThreshold('n/a')).toBeUndefined();
+	});
+});
+
+describe('toTemperatureThreshold', () => {
+	it('converts whole degrees to hundredths, rounding', () => {
+		expect(toTemperatureThreshold(26)).toBe(2600);
+		expect(toTemperatureThreshold(15.6)).toBe(1600);
+	});
+
+	it('stays within the 0-40 °C the camera accepts', () => {
+		expect(toTemperatureThreshold(-5)).toBe(0);
+		expect(toTemperatureThreshold(45)).toBe(4000);
 	});
 });
 

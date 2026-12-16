@@ -31,8 +31,10 @@ import {
 	readPercentage,
 	readSensitivity,
 	readTemperature,
+	readTemperatureThreshold,
 	toPercentage,
 	toSensitivity,
+	toTemperatureThreshold,
 	type DpValue,
 } from '../../utils/dps.mjs';
 
@@ -83,6 +85,23 @@ const settingDps: Record<string, { dp: Dp; read: (value: unknown) => unknown; wr
 	sound_detection: { dp: Dp.soundDetection, read: readBoolean, write: Boolean },
 	// eslint-disable-next-line @typescript-eslint/naming-convention
 	sound_sensitivity: { dp: Dp.soundSensitivity, read: readSensitivity, write: value => toSensitivity(String(value)) },
+	// Only the °C thresholds are written; the camera's °F copies (235, 236) are left alone.
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	temperature_high_alert: { dp: Dp.temperatureHighAlert, read: readBoolean, write: Boolean },
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	temperature_high: {
+		dp: Dp.temperatureHigh,
+		read: readTemperatureThreshold,
+		write: value => toTemperatureThreshold(Number(value)),
+	},
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	temperature_low_alert: { dp: Dp.temperatureLowAlert, read: readBoolean, write: Boolean },
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	temperature_low: {
+		dp: Dp.temperatureLow,
+		read: readTemperatureThreshold,
+		write: value => toTemperatureThreshold(Number(value)),
+	},
 	// eslint-disable-next-line @typescript-eslint/naming-convention
 	status_led: { dp: Dp.statusLed, read: readBoolean, write: Boolean },
 };
@@ -199,6 +218,11 @@ export default class BabyMonitorDevice extends Homey.Device {
 		changedKeys: string[];
 	}): Promise<string | void> {
 		this.logger.log(`${this.constructor.name} settings where changed`, changedKeys);
+
+		const thresholdChanged = changedKeys.includes('temperature_low') || changedKeys.includes('temperature_high');
+		if (thresholdChanged && Number(newSettings.temperature_low) >= Number(newSettings.temperature_high)) {
+			throw new Error(this.homey.__('errors.temperatureRange'));
+		}
 
 		const dps: Record<string, DpValue> = {};
 		for (const key of changedKeys) {

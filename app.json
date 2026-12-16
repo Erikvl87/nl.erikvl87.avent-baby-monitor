@@ -1063,6 +1063,68 @@
                   }
                 }
               ]
+            },
+            {
+              "id": "temperature_high_alert",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "High temperature alert",
+                "nl": "Melding bij hoge temperatuur"
+              },
+              "hint": {
+                "en": "Whether the monitor alerts you when the nursery gets warmer than the high temperature below. This is the monitor's own alert, not a Homey alarm; to act on the temperature in Homey, use a Flow with the Temperature card.",
+                "nl": "Of de babyfoon een melding geeft als het in de babykamer warmer wordt dan de hoge temperatuur hieronder. Dit is de eigen melding van de babyfoon, geen alarm in Homey; gebruik in Homey een Flow met de kaart Temperatuur."
+              }
+            },
+            {
+              "id": "temperature_high",
+              "type": "number",
+              "value": 25,
+              "attr": {
+                "min": 0,
+                "max": 40,
+                "step": 1
+              },
+              "units": {
+                "en": "°C",
+                "nl": "°C"
+              },
+              "label": {
+                "en": "High temperature",
+                "nl": "Hoge temperatuur"
+              }
+            },
+            {
+              "id": "temperature_low_alert",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Low temperature alert",
+                "nl": "Melding bij lage temperatuur"
+              },
+              "hint": {
+                "en": "Whether the monitor alerts you when the nursery gets colder than the low temperature below. This is the monitor's own alert, not a Homey alarm; to act on the temperature in Homey, use a Flow with the Temperature card.",
+                "nl": "Of de babyfoon een melding geeft als het in de babykamer kouder wordt dan de lage temperatuur hieronder. Dit is de eigen melding van de babyfoon, geen alarm in Homey; gebruik in Homey een Flow met de kaart Temperatuur."
+              }
+            },
+            {
+              "id": "temperature_low",
+              "type": "number",
+              "value": 16,
+              "attr": {
+                "min": 0,
+                "max": 40,
+                "step": 1
+              },
+              "units": {
+                "en": "°C",
+                "nl": "°C"
+              },
+              "label": {
+                "en": "Low temperature",
+                "nl": "Lage temperatuur"
+              }
             }
           ]
         },

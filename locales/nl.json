@@ -29,7 +29,8 @@
 		"noPendingLogin": "Begin opnieuw bij de eerste stap.",
 		"videoNeedsRepair": "Gebruik Repareren op dit apparaat en meld je opnieuw aan om video aan te zetten.",
 		"privacyMode": "Privacymodus staat aan, dus de camera staat uit.",
-		"videoFailed": "De camera startte de video niet. Probeer het zo nog eens."
+		"videoFailed": "De camera startte de video niet. Probeer het zo nog eens.",
+		"temperatureRange": "De lage temperatuur moet onder de hoge temperatuur liggen."
 	},
 	"settings": {
 		"debug": {

@@ -41,6 +41,10 @@ paths:
   `cmd` and `time`). Fires when newer than the last one (`lastAlarmTime` in the store) and under 180 s old.
 - **SenseIQ only**: DP 3 live status (crib presence, breaths per minute); stale after 60 s without a LAN push.
 
+Device settings mirror data points through `settingDps`: detection and sensitivity, the status LED, and the
+temperature alert (231/232 on/off, 233/234 thresholds in °C × 100, whole degrees 0–40). Only the °C thresholds are
+written; the °F copies (235/236) are left to the camera. How a temperature alert reaches Homey, if at all, isn't known.
+
 For 15 s after a command, the cloud's copy of that data point is ignored altogether (night light, brightness, volume,
 lullaby state), since it lags.
 

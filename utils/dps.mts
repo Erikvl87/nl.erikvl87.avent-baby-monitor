@@ -16,6 +16,10 @@ export enum Dp {
 	temperature = '207',
 	lullabyVolume = '209',
 	alarmRecord = '212',
+	temperatureHighAlert = '231',
+	temperatureLowAlert = '232',
+	temperatureHigh = '233',
+	temperatureLow = '234',
 	privacyMode = '237',
 	nightLightTimer = '240',
 	nightLightTimerSwitch = '241',
@@ -69,6 +73,17 @@ export function readNumber(value: unknown): number | undefined {
 export function readTemperature(value: unknown): number | undefined {
 	const raw = readNumber(value);
 	return raw === undefined ? undefined : Math.round(raw) / 100;
+}
+
+/** A temperature alert threshold in whole °C. The camera keeps hundredths of a degree, in steps of 100. */
+export function readTemperatureThreshold(value: unknown): number | undefined {
+	const raw = readNumber(value);
+	return raw === undefined ? undefined : Math.round(raw / 100);
+}
+
+/** Whole °C as the camera's hundredths, within the 0–40 °C it accepts. */
+export function toTemperatureThreshold(value: number): number {
+	return Math.min(Math.max(Math.round(value), 0), 40) * 100;
 }
 
 /** A 1–100 data point (brightness, volume) as Homey's 0–1 scale. */

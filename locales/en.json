@@ -29,7 +29,8 @@
 		"noPendingLogin": "Start again from the first step.",
 		"videoNeedsRepair": "Use Repair on this device and sign in again to enable video.",
 		"privacyMode": "Privacy mode is on, so the camera is off.",
-		"videoFailed": "The camera didn't start the video. Try again in a moment."
+		"videoFailed": "The camera didn't start the video. Try again in a moment.",
+		"temperatureRange": "The low temperature has to be below the high temperature."
 	},
 	"settings": {
 		"debug": {
